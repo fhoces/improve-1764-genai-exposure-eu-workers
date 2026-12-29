@@ -1,0 +1,13 @@
+id	choice	default	place in the paper
+C1	several SOC codes on one ISCO-08 four-digit code	simple mean of their scores	section 2.2, page 3 (crosswalk named, rule not stated)
+C2	one SOC code on several ISCO codes	score goes to each	section 2.2, page 3 (not stated)
+C3	crosswalk SOC codes with no Felten score	left out	not stated
+C4	four digits to three digits	equal shares	footnote 4, page 3
+C5	re-standardise Felten scores after the move to ISCO	no, used as in the file	page 4 ("standardised and normalised")
+C6	weights by occupation and sex	Eurostat lfsa_egai2d two-digit employment, split equally over scored three-digit groups (stand-in for EU-LFS micro-data with survey weights)	section 2.2, page 3 (micro-data, three digits, survey weights)
+C7	Eurostat cells: TOTAL, one-digit, NRP rows; missing cells; flagged cells	not occupations, left out; missing = 0; flagged used	not stated
+C8	year	2022, also for Table A1	section 2.2, page 3; Appendix A is headed 2021
+C9	countries	EU27 less BG, SI, MT (24)	section 2.2, page 3; Table A1
+C10	Gmyrek occupation score	mean_score_2023 of the ILO repository file, equal shares to three digits	section 2.2, page 4 (file and edition not stated)
+S5	level of the AI-ILO correlation	three-digit ISCO, unweighted	page 4 (not stated)
+C11	crosswalk rows with a three-digit ISCO code (211, 315)	kept as members of that three-digit group (added by the second check, 29 December 2026; before the fix they were padded to armed forces codes 021 and 031)	not stated

@@ -1,0 +1,6 @@
+clean chain against hand computation: ours -0.808720 -0.653103, hand -0.808720 -0.653103 -> passed
+planted P1 wrong weight: test FAILS as it must
+planted P2 wrong merge key: test FAILS as it must
+planted P3 wrong aggregation: test FAILS as it must
+planted P4 wrong filter: test FAILS as it must
+all planted errors caught: yes

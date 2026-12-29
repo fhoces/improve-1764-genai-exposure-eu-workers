@@ -1,0 +1,1 @@
+three-digit ISCO, unweighted, n=126: pearson 0.747094 spearman 0.806376

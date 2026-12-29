@@ -1,0 +1,2 @@
+year 2022; countries 24; employment in two-digit groups, thousands: F 91012.4, M 105926.1, T 197134.1
+Eurostat flags used: {'': 2385, 'u': 464, 'd': 240, 'du': 7}

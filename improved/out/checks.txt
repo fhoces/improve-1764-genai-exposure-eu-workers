@@ -1,0 +1,22 @@
+MAIN LM mean, sex F: ours 0.3042 printed 0.35 -> FAILED
+MAIN LM mean, sex M: ours -0.0964 printed -0.05 -> FAILED
+MAIN (both values): MISS
+S2 women above men, AI: passed
+S2 women above men, LM: passed
+S2 women above men, ILO: passed
+S2 men above women, IG: passed
+S2 women LM > AI > IG: passed
+S2 men IG > AI > LM: passed
+S3 ILO sex M: ours 0.2951 figure by eye 0.29 -> passed
+S3 ILO sex F: ours 0.3556 figure by eye 0.36 -> passed
+S1 Table A3 top 15 AI: same order passed; codes in common 15 of 15; ours 212 241 261 263 231 431 411 122 242 251 332 233 214 243 121
+S1 Table A3 top 15 LM: same order passed; codes in common 15 of 15; ours 261 231 952 263 241 264 412 411 233 243 242 212 332 122 422
+S1 Table A3 top 15 IG: same order passed; codes in common 15 of 15; ours 214 216 251 212 252 211 122 215 133 241 262 132 242 111 264
+S1 Table A3 top 15 ILO: same order passed; codes in common 15 of 15; ours 413 411 422 431 412 264 441 421 334 262 332 241 331 212 432
+S4 Table A1 LM: 0 of 24 round to print; Spearman 0.980; largest gap 0.059
+S4 Table A1 AI: 2 of 24 round to print; Spearman 0.985; largest gap 0.061
+S4 Table A1 IG: 1 of 24 round to print; Spearman 0.992; largest gap 0.047
+S4 Table A1 ILO: 21 of 24 round to print; Spearman 0.967; largest gap 0.010
+S4 Table A1 all: 24 of 96 round to print
+S5 AI-ILO pearson: ours 0.7471 printed 0.78 -> FAILED
+S5 AI-ILO spearman: ours 0.8064 printed 0.82 -> FAILED

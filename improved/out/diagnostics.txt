@@ -1,0 +1,6 @@
+DIAGNOSTICS AFTER THE FROZEN RESULT (not the result)
+frozen: LM women 0.3042 men -0.0964 gap 0.4005; Table A1 LM mean(printed - ours) +0.0282
+two-digit score as mean of four-digit codes: LM women 0.2951 men -0.0907 gap 0.3858; Table A1 LM mean(printed - ours) +0.0271
+Felten scores re-standardised over three-digit ISCO: LM women 0.3673 men -0.0806 gap 0.4478; Table A1 LM mean(printed - ours) -0.0106
+year 2021: LM women 0.3034 men -0.1026 gap 0.4060; Table A1 LM mean(printed - ours) +0.0329
+armed forces (ISCO 0x) left out: LM women 0.3042 men -0.0964

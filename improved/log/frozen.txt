@@ -1,0 +1,93 @@
+FROZEN NOTE, study 1764: Nurski and Ruer, "Exposure to generative artificial intelligence in the European labour market",
+Bruegel Working Paper 06/2024, 7 March 2024. Written before any group mean, country mean or ranking of ours was computed.
+Clock (command date): Tue Dec 29 02:59:00 PST 2026
+
+WHAT I HAD SEEN BEFORE WRITING THIS
+The paper's text (sections 2.2 and 2.3.2, Tables A1, A3, A4), Figure 2 rendered (page 7 of the PDF), the census wiki page and score line.
+Of the inputs: column names, sizes and the first rows of each file only (Felten LM sheet: 774 SOC codes; crosswalk: 1125 rows,
+441 ISCO codes, 878 SOC codes; Gmyrek file: 3265 task rows, 427 ISCO codes, overall task mean 0.299; Eurostat file: 55 occupation
+categories incl. TOTAL, one-digit groups, two-digit groups and NRP). No score was merged, averaged or ranked.
+
+MAIN NUMBER (page 5 of the paper, section 2.3.2, and Figure 2 on page 6)
+"The substantial difference in the average LM score, which is substantially higher for women (0.35) compared to men (-0.05)".
+The main number is the pair: mean language-modelling exposure (Felten and others 2023a, LMOE) of employed women, 0.35, and of
+employed men, -0.05, in the 24 countries, EU-LFS 2022. Both values together.
+
+MATCH RULE (in full, as the brief states it)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong
+variant or "no effect", it must round to the printed digits. Both conditions hold together.
+Here both printed values have two digits, so each must (a) lie within 4 percent of the printed value (women 0.336 to 0.364; men
+-0.052 to -0.048), (b) have the printed sign, and (c) round to the printed two decimals (0.35; -0.05). A match needs all of this
+for both values. A value that rounds to print but lies outside the 4 percent band is a miss.
+
+WHAT THE PAPER'S STEP IS, AND OUR STAND-IN FOR ITS WEIGHTS
+Paper (section 2.2): Felten scores by 2010 SOC are moved to ISCO-08 four digits with the BLS SOC-2010 to ISCO-08 crosswalk,
+averaged to three digits with equal shares of four-digit occupations (footnote 4), merged on three-digit ISCO to EU-LFS 2022
+micro-data (employed, older than 15, 24 countries: the EU27 less BG, SI, MT), and averaged by sex with the survey weights.
+That is a mean over three-digit occupations weighted by the weighted employment of each sex in each occupation.
+The EU-LFS micro-data need an application to Eurostat (out of reach). Eurostat publishes employment by sex only at the two-digit ISCO
+level (table lfsa_egai2d; there is no public three-digit table: lfsa_egai3d answers 404). Our stand-in: employment by two-digit
+ISCO and sex, summed over the 24 countries, 2022, and within each two-digit group equal shares of its scored three-digit groups
+(the paper's own equal-share assumption of footnote 4, carried one level up). This is a coarser weight than the paper's; it is the
+largest known difference between our chain and theirs, and it is written in the marks.
+Level by improvement answer 163 (published scores that the paper takes as input, averaged with public weights we fetched):
+6 on a match, 5 on a miss. Mark: "two-digit public employment weights in place of the EU-LFS micro-data".
+
+INPUTS (addresses and hashes in inputs/SOURCES.tsv)
+- Felten, Raj and Seamans (2023a) LM AIOE and IG AIOE (GitHub AIOE-Data/AIOE, commit adca5fc), general AIOE (AIOE_DataAppendix.xlsx,
+  Appendix A, same commit). Standardised scores by 2010 SOC (774 codes). No vintages.
+- BLS ISCO-08 to 2010 SOC crosswalk (December 2010 edition), disk copy from the AIlabour repository (census row 431).
+- Gmyrek, Berg and Bescond (2023) scores: column mean_score_2023 of Final_Scores_ISCO08_Gmyrek_et_al_2025.xlsx (ILO GitHub
+  repository pgmyrek/2025_GenAI_scores_ISCO08). Side output only. The paper does not say which file or edition it used.
+- Eurostat lfsa_egai2d: employed persons, age 15 and over (Y_GE15), thousands of persons (THS_PER), by ISCO-08 two-digit, sex F, M, T,
+  2021 and 2022, 27 countries. Units: thousands of persons; no base year; release: the dataset was updated 2026-12-10 (the API serves
+  the current release only; the release of March 2024 that the paper's time would call for cannot be fetched; the 2022 annual
+  figures may have been revised since). Written as a known difference.
+
+CHOICES THE PAPER LEAVES OPEN (option chosen, why)
+C1 Several SOC codes on one ISCO four-digit code: simple mean of their scores (the most common reading; the paper averages with
+   equal shares at the next step too). Diagnostic only after the result: none planned.
+C2 A SOC code on several ISCO codes: the score goes to each.
+C3 Crosswalk SOC codes with no Felten score (e.g. military 55-xxxx): left out; an ISCO four-digit code with no scored SOC has no
+   score and is left out of the three-digit mean.
+C4 Three-digit score = unweighted mean of the scored four-digit codes in it (footnote 4).
+C5 No re-standardisation after the move to ISCO: the Felten scores are used as in the file (the paper: "are standardised and
+   normalised and thus positive exposure scores suggest above-average values"). Diagnostic after the result: re-standardised over
+   three-digit occupations.
+C6 Weights (stand-in, see above): two-digit employment by sex summed over the 24 countries; each two-digit group's employment
+   split equally over its scored three-digit groups. Equivalent: the two-digit score is the unweighted mean of its three-digit
+   scores, weighted by two-digit employment. Two-digit groups with no scored three-digit group (armed forces, if unscored) drop out.
+   Diagnostic after the result: two-digit score as the unweighted mean of its four-digit codes.
+C7 NRP (no response) and TOTAL and one-digit rows are not occupations: left out. Missing cells (":") count as zero; flagged cells
+   ("u", low reliability) are used as published.
+C8 Year: 2022 for every output (the body: "from the 2022 wave of the EU-LFS"; every figure source says EU-LFS 2022), also for
+   Table A1, although Appendix A is headed "from 2021". Diagnostic after the result: Table A1 with 2021.
+C9 Countries: AT BE CY CZ DE DK EE EL ES FI FR HR HU IE IT LT LU LV NL PL PT RO SE SK (24; Table A1 lists 24 countries, to be
+   checked by script against this list).
+C10 Gmyrek four-digit score: their mean_score_2023 per ISCO code (first value per code); three-digit = unweighted mean (paper).
+
+SIDE CHECKS (named now; a miss on a side check keeps the level and is reported as a miss)
+S1 Score step only (no weights): our top 15 three-digit ISCO occupations by LM, in order, against Table A3 column 2
+   (target list in test/ only). Pass: same 15 codes in the same order; also reported: how many of the 15 are shared.
+   Same for AI, IG and ILO columns of Table A3 (reported as shares of codes in common).
+S2 Directions stated in section 2.3.2: women above men for AI, LM and ILO; men above women for IG (read from Figure 2 and the stated
+   rankings); women: LM > AI > IG; men: IG > AI > LM.
+S3 ILO by sex read off Figure 2 by eye: men about 0.29, women about 0.36. Pass if within 0.02 of the eye readings (a figure read).
+S4 Table A1: the 24 country values of LM (main), AI, IG, ILO, with sex T weights of each country (C6 per country). Reported: the
+   number of the 96 values that round to the printed two decimals, and the Spearman rank correlation per column.
+S5 Pearson 0.78 and Spearman 0.82 between general AIOE and ILO across occupations (page 4). The level is not stated: frozen at
+   three-digit ISCO, unweighted, occupations with both scores. Same match rule (two digits: must round to print).
+Not computed: the correlations of the female share with exposure (0.44, 0.37; need three-digit employment by sex), t-tests, age,
+education, urbanisation and remote-work breakdowns (need micro-data).
+
+TESTS THAT MUST FAIL (planted errors on made-up inputs, test/)
+P1 wrong weight: male employment used for women (the female mean must change and the test must fail).
+P2 wrong merge key: ISCO three-digit merged on the first two digits of the four-digit code taken from the SOC code string.
+P3 wrong aggregation: four-digit codes weighted by the number of SOC codes mapped to them instead of equal shares.
+P4 wrong filter: NRP or TOTAL row counted as an occupation.
+Each planted error must change the computed means on made-up inputs and make the test fail.
+
+ADDED BY THE SECOND CHECK (Tue Dec 29 03:07:07 PST 2026), not part of the frozen note above:
+C11 Two crosswalk rows carry a three-digit ISCO code (211 for SOC 19-2099, 315 for SOC 53-2022). The note did not say how to treat them;
+    the build padded them to 0211 and 0315 (armed forces groups 021 and 031). Fixed to: kept as members of their own three-digit group.
+    LM men moved from -0.0927 to -0.0964, women 0.3041 to 0.3042; still a miss.
