@@ -5,8 +5,8 @@
 | Study | Exposure to generative artificial intelligence in the European labour market |
 | Authors | Laura Nurski and Nina Ruer, 2024 |
 | Version used | Bruegel Working Paper 06/2024, 7 March 2024, https://www.bruegel.org/system/files/2024-03/WP%2006.pdf |
-| Census score before | 3 of 7: method described with no materials; the authors published no code or data |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses; mark "two-digit public employment weights in place of the EU-LFS micro-data" |
+| Census score before | 2 of 6: method described with no materials; the authors published no code or data |
+| Census score after | 4 of 6: the chain runs from public files and the main number misses; mark "two-digit public employment weights in place of the EU-LFS micro-data" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.69 dollars at API list prices: 2.33 for the searches, the code and its checks and 2.36 for the second check and this repository |
